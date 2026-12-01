@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>2027 사업계획발표 일정표</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 휴대폰 한 손 보기: 남색 머리띠(행사명·일시·장소) → 날짜 전환 → 시간 줄. 지금 진행 중인 줄은 강조 */
+:root {
+  --bg: #eef1f5; --surface: #ffffff; --ink: #111a2b; --muted: #556275; --line: #d8dee7;
+  --brand: #1d3461; --on-brand: #ffffff; --on-brand-muted: #b9c7de; --on-brand-line: #4a5f88;
+  --accent: #1f3a68; --accent-soft: #e7edf6; --meal: #8a4b00; --meal-soft: #fdf1df; --now: #c2410c;
+  --font-head: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c121d; --surface: #141c2a; --ink: #e8edf5; --muted: #a3afc1; --line: #2a3446;
+    --brand: #17284a; --on-brand-muted: #a9b8d2; --on-brand-line: #3c5080;
+    --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --now: #ff9a62; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c121d; --surface: #141c2a; --ink: #e8edf5; --muted: #a3afc1; --line: #2a3446;
+  --brand: #17284a; --on-brand-muted: #a9b8d2; --on-brand-line: #3c5080;
+  --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --now: #ff9a62; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 620px; margin: 0 auto; padding-inline: 16px; padding-block: 0 56px; display: grid; gap: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.head { background: var(--brand); color: var(--on-brand); margin-inline: -16px; padding: 26px 20px 20px; display: grid; gap: 10px; }
+@media (min-width: 652px) { .head { margin-inline: 0; border-radius: 0 0 12px 12px; padding: 30px 28px 22px; } }
+.slogan { font-family: var(--font-head); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; color: var(--on-brand-muted); }
+h1 { margin: 0; font-family: var(--font-head); font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.facts { margin: 4px 0 0; display: grid; gap: 4px; font-size: 0.92rem; }
+.facts div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 8px; }
+.facts dt { color: var(--on-brand-muted); }
+.facts dd { margin: 0; }
+
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 8px; }
+.days button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 0.92rem; cursor: pointer; display: grid; gap: 0; text-align: left; }
+.days button b { font-family: var(--font-head); color: var(--ink); font-size: 1rem; }
+.days button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.days button[aria-pressed="true"] b { color: var(--accent); }
+.days button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.day { display: grid; gap: 10px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.day h2 { margin: 6px 0 0; font-family: var(--font-head); font-size: 1.15rem; padding-bottom: 6px; border-bottom: 2px solid var(--accent); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.day h2 span { font-family: var(--font-body); font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+
+.tl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ev { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); position: relative; }
+.ev:first-child { border-top: 0; }
+.ev .t { font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+.ev .t small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); }
+.ev .w { min-width: 0; display: grid; gap: 2px; }
+.ev .what { font-weight: 500; overflow-wrap: anywhere; }
+.ev .who { font-size: 0.86rem; color: var(--accent); overflow-wrap: anywhere; }
+.ev .where { font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+.ev.talk .what { font-weight: 700; }
+.ev.brk { padding-block: 7px; background: var(--bg); }
+.ev.brk .t { font-weight: 500; font-size: 0.84rem; color: var(--muted); }
+.ev.brk .what { font-size: 0.86rem; color: var(--muted); font-weight: 400; }
+.ev.meal { background: var(--meal-soft); }
+.ev.meal .what { color: var(--meal); font-weight: 700; }
+.ev.now { box-shadow: inset 4px 0 0 var(--now); }
+.ev.past { opacity: 0.5; }
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--now); border: 1px solid currentColor; padding: 0 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+
+.foot { text-align: center; font-size: 0.78rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="slogan">상상을 현실로, REALIZE 2027</div>
+    <h1>2027 사업계획발표 워크숍</h1>
+    <dl class="facts">
+      <div><dt>일시</dt><dd class="num">12월 11일(금) 08:30 ~ 12일(토) 08:30</dd></div>
+      <div><dt>장소</dt><dd>로얄롯지 · 경기 화성시 우정읍</dd></div>
+    </dl>
+  </header>
+
+  <nav class="days" aria-label="날짜">
+    <button type="button" id="btn-d1" data-day="d1" aria-pressed="true"><b>12/11 금</b>1일차 · 발표</button>
+    <button type="button" id="btn-d2" data-day="d2" aria-pressed="false"><b>12/12 토</b>2일차 · 해산</button>
+  </nav>
+
+  <section class="day" id="d1">
+    <h2>12월 11일 (금) <span>사업계획발표</span></h2>
+    <div class="tl" id="tl-d1"></div>
+  </section>
+
+  <section class="day" id="d2">
+    <h2>12월 12일 (토) <span>조식 · 해산</span></h2>
+    <div class="tl" id="tl-d2"></div>
+  </section>
+
+
+  <p class="foot">문의 · 관리부</p>
+</div>
+
+<script>
+// 참석자용: 준비판(관리부)의 운영 줄은 빼고 행사 순서만
+const DAYS = {
+  d1: { date: "2026-12-11", rows: [
+    { t: "08:30", e: "09:00", what: "접수 · 인원 확인 · 단체사진", where: "대회의실" },
+    { t: "09:00", e: "09:30", talk: true, what: "손익분석 및 제품군별 성과, 목표", where: "대회의실" },
+    { t: "09:30", e: "10:30", talk: true, what: "전기자재 매출계획 및 생산계획", who: "전기자재 사업본부 · FIREZEROVINA", where: "대회의실" },
+    { t: "10:30", e: "10:50", brk: true, what: "휴식" },
+    { t: "10:50", e: "11:50", talk: true, what: "방화자재 매출계획", who: "내화채움구조 · 방화자재 사업본부", where: "대회의실" },
+    { t: "11:50", e: "12:10", brk: true, what: "휴식" },
+    { t: "12:10", e: "12:40", talk: true, what: "방화자재 개발/생산계획", who: "기술전략 사업부 (생산관리부·기술연구소)", where: "대회의실" },
+    { t: "12:40", e: "13:40", meal: true, what: "점심 · 도시락", where: "1층 로비 · 소회의실" },
+    { t: "13:40", e: "14:10", talk: true, what: "방화자재 개발/인증 계획", where: "대회의실" },
+    { t: "14:10", e: "14:30", brk: true, what: "휴식" },
+    { t: "14:30", e: "15:00", talk: true, what: "건설업 수주계획 및 매출계획", who: "신우에프에스", where: "대회의실" },
+    { t: "15:00", e: "15:20", brk: true, what: "휴식" },
+    { t: "15:20", e: "16:20", talk: true, what: "성과연동 보상체계 기준 수립 / 진급자 선정", where: "대회의실" },
+    { t: "16:20", e: "16:40", brk: true, what: "휴식" },
+    { t: "16:40", e: "17:20", talk: true, what: "사업계획 검토 및 총평", who: "대표이사", where: "대회의실" },
+    { t: "17:20", e: "17:50", what: "개별 정리" },
+    { t: "18:00", e: "20:00", meal: true, what: "저녁 · 케이터링", where: "대회의실" },
+    { t: "20:00", e: "23:00", what: "2차", where: "대회의실" },
+  ]},
+  d2: { date: "2026-12-12", rows: [
+    { t: "07:00", e: "08:00", meal: true, what: "아침 · 곰탕 / 장터국밥", where: "1층 카페" },
+    { t: "08:00", e: "08:30", what: "퇴실 · 해산", where: "짐 정리 · 카드키 반납" },
+  ]},
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+// 한국 시간 기준 'YYYY-MM-DD'와 분
+function nowKst() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { date: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+
+function render() {
+  const now = nowKst();
+  let nowRow = null;
+  for (const [id, day] of Object.entries(DAYS)) {
+    const host = $("tl-" + id); host.replaceChildren();
+    for (const r of day.rows) {
+      const row = el("div", "ev" + (r.talk ? " talk" : "") + (r.brk ? " brk" : "") + (r.meal ? " meal" : ""));
+      const t = el("div", "t num", r.t);
+      if (r.e && !r.brk) t.append(el("small", "", "~ " + r.e));
+      const w = el("div", "w");
+      const what = el("div", "what", r.what);
+      w.append(what);
+      if (r.brk) what.textContent = r.what + " · ~" + r.e;
+      if (r.who) w.append(el("div", "who", r.who));
+      if (r.where && !r.brk) w.append(el("div", "where", r.where));
+      if (now.date === day.date) {
+        const s = toMin(r.t), e = toMin(r.e);
+        if (now.min >= s && now.min < e) { row.classList.add("now"); what.append(el("span", "badge", "지금")); nowRow = nowRow || row; }
+        else if (now.min >= e) row.classList.add("past");
+      } else if (now.date > day.date) row.classList.add("past");
+      row.append(t, w);
+      host.append(row);
+    }
+  }
+  return nowRow;
+}
+
+const btns = document.querySelectorAll(".days button");
+function press(id) { btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.day === id))); }
+btns.forEach((b) => b.addEventListener("click", () => { press(b.dataset.day); $(b.dataset.day).scrollIntoView({ block: "start" }); }));
+
+// 스크롤 위치에 맞춰 날짜 버튼 표시
+const io = new IntersectionObserver((ents) => { for (const e of ents) if (e.isIntersecting) press(e.target.id); }, { rootMargin: "-40% 0px -55% 0px" });
+io.observe($("d1")); io.observe($("d2"));
+
+const first = render();
+if (nowKst().date === DAYS.d2.date) press("d2");
+if (first) setTimeout(() => first.scrollIntoView({ block: "center" }), 300);
+setInterval(render, 60 * 1000);
+</script>
+
+</body>
+</html>
