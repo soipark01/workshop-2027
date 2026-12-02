@@ -16,7 +16,7 @@
 :root {
   --bg: #eef1f5; --surface: #ffffff; --ink: #111a2b; --muted: #556275; --line: #d8dee7;
   --brand: #1d3461; --on-brand: #ffffff; --on-brand-muted: #b9c7de; --on-brand-line: #4a5f88;
-  --accent: #1f3a68; --accent-soft: #e7edf6; --meal: #8a4b00; --meal-soft: #fdf1df; --now: #c2410c;
+  --accent: #1f3a68; --accent-soft: #e7edf6; --meal: #8a4b00; --meal-soft: #fdf1df; --brk: #2f6f62; --brk-soft: #e6f3ef; --now: #c2410c;
   --font-head: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
@@ -24,13 +24,13 @@
   :root:not([data-theme="light"]) {
     --bg: #0c121d; --surface: #141c2a; --ink: #e8edf5; --muted: #a3afc1; --line: #2a3446;
     --brand: #17284a; --on-brand-muted: #a9b8d2; --on-brand-line: #3c5080;
-    --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --now: #ff9a62; color-scheme: dark;
+    --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --brk: #7fcab8; --brk-soft: #13261f; --now: #ff9a62; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0c121d; --surface: #141c2a; --ink: #e8edf5; --muted: #a3afc1; --line: #2a3446;
   --brand: #17284a; --on-brand-muted: #a9b8d2; --on-brand-line: #3c5080;
-  --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --now: #ff9a62; color-scheme: dark;
+  --accent: #93b2e6; --accent-soft: #1b2840; --meal: #f0b35e; --meal-soft: #33281a; --brk: #7fcab8; --brk-soft: #13261f; --now: #ff9a62; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { font-size: 14px; }
@@ -61,18 +61,20 @@ h1 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; font-weight: 7
 .tl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .ev { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); position: relative; }
 .ev:first-child { border-top: 0; }
-.ev .t { font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
+.ev .t { font-size: 0.95rem; font-weight: 700; line-height: 1.35; color: var(--accent); border-right: 2px solid var(--line); padding-right: 10px; }
 .ev .t small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); }
 .ev .w { min-width: 0; display: grid; gap: 2px; }
 .ev .what { font-size: 0.9rem; font-weight: 500; overflow-wrap: anywhere; }
 .ev .who { font-size: 0.86rem; color: var(--accent); overflow-wrap: anywhere; }
 .ev .where { font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
 .ev.talk .what { font-weight: 600; }
-.ev.brk { padding-block: 7px; background: var(--bg); }
-.ev.brk .t { font-weight: 500; font-size: 0.84rem; color: var(--muted); }
-.ev.brk .what { font-size: 0.86rem; color: var(--muted); font-weight: 400; }
+.ev.brk { padding-block: 6px; background: var(--brk-soft); }
+.ev.brk .t { border-right-color: transparent; }
+.ev.brk .t { font-weight: 500; font-size: 0.8rem; color: var(--brk); }
+.ev.brk .what { font-size: 0.84rem; color: var(--brk); font-weight: 500; }
 .ev.meal { background: var(--meal-soft); }
 .ev.meal .what { color: var(--meal); font-weight: 600; }
+.ev.meal .t { color: var(--meal); }
 .ev.now { box-shadow: inset 4px 0 0 var(--now); }
 .ev.past { opacity: 0.5; }
 .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--now); border: 1px solid currentColor; padding: 0 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
@@ -107,7 +109,7 @@ h1 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; font-weight: 7
   </section>
 
 
-  <p class="foot">문의 · 관리부</p>
+  <p class="foot">문의 · 행사 진행 부서</p>
 </div>
 
 <script>
@@ -160,7 +162,7 @@ function render() {
       const w = el("div", "w");
       const what = el("div", "what", r.what);
       w.append(what);
-      if (r.brk) what.textContent = r.what + " · ~" + r.e;
+      if (r.brk) { t.textContent = r.t + "~" + r.e; what.textContent = r.what + " " + (toMin(r.e) - toMin(r.t)) + "분"; }
       if (r.who) w.append(el("div", "who", r.who));
       if (r.where && !r.brk) w.append(el("div", "where", r.where));
       if (now.date === day.date) {
