@@ -10,7 +10,7 @@
 <title>2027 사업계획발표 일정표</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* 휴대폰 한 손 보기: 남색 머리띠(행사명·일시·장소) → 날짜 전환 → 시간 줄. 지금 진행 중인 줄은 강조 */
 :root {
@@ -41,7 +41,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 .head { background: var(--brand); color: var(--on-brand); margin-inline: -16px; padding: 26px 20px 20px; display: grid; gap: 10px; }
 @media (min-width: 652px) { .head { margin-inline: 0; border-radius: 0 0 12px 12px; padding: 30px 28px 22px; } }
 .slogan { font-family: var(--font-head); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; color: var(--on-brand-muted); }
-h1 { margin: 0; font-family: var(--font-head); font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
 .facts { margin: 4px 0 0; display: grid; gap: 4px; font-size: 0.92rem; }
 .facts div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 8px; }
 .facts dt { color: var(--on-brand-muted); }
@@ -64,15 +64,15 @@ h1 { margin: 0; font-family: var(--font-head); font-size: 1.75rem; font-weight: 
 .ev .t { font-size: 0.95rem; font-weight: 700; line-height: 1.35; }
 .ev .t small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); }
 .ev .w { min-width: 0; display: grid; gap: 2px; }
-.ev .what { font-weight: 500; overflow-wrap: anywhere; }
+.ev .what { font-size: 0.9rem; font-weight: 500; overflow-wrap: anywhere; }
 .ev .who { font-size: 0.86rem; color: var(--accent); overflow-wrap: anywhere; }
 .ev .where { font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
-.ev.talk .what { font-weight: 700; }
+.ev.talk .what { font-weight: 600; }
 .ev.brk { padding-block: 7px; background: var(--bg); }
 .ev.brk .t { font-weight: 500; font-size: 0.84rem; color: var(--muted); }
 .ev.brk .what { font-size: 0.86rem; color: var(--muted); font-weight: 400; }
 .ev.meal { background: var(--meal-soft); }
-.ev.meal .what { color: var(--meal); font-weight: 700; }
+.ev.meal .what { color: var(--meal); font-weight: 600; }
 .ev.now { box-shadow: inset 4px 0 0 var(--now); }
 .ev.past { opacity: 0.5; }
 .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: var(--now); border: 1px solid currentColor; padding: 0 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
@@ -130,8 +130,7 @@ const DAYS = {
     { t: "16:20", e: "16:40", brk: true, what: "휴식" },
     { t: "16:40", e: "17:20", talk: true, what: "사업계획 검토 및 총평", who: "대표이사", where: "대회의실" },
     { t: "17:20", e: "17:50", what: "개별 정리" },
-    { t: "18:00", e: "20:00", meal: true, what: "저녁 · 케이터링", where: "대회의실" },
-    { t: "20:00", e: "23:00", what: "2차", where: "대회의실" },
+    { t: "18:00", e: "22:00", meal: true, what: "저녁 · 케이터링", where: "대회의실" },
   ]},
   d2: { date: "2026-12-12", rows: [
     { t: "07:00", e: "08:00", meal: true, what: "아침 · 곰탕 / 장터국밥", where: "1층 카페" },
