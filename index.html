@@ -104,7 +104,7 @@ h1 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; font-weight: 7
   </section>
 
   <section class="day" id="d2">
-    <h2>12월 12일 (토) <span>조식 · 해산</span></h2>
+    <h2>12월 12일 (토) <span>집결 · 해산</span></h2>
     <div class="tl" id="tl-d2"></div>
   </section>
 
@@ -116,27 +116,31 @@ h1 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; font-weight: 7
 // 참석자용: 준비판(관리부)의 운영 줄은 빼고 행사 순서만
 const DAYS = {
   d1: { date: "2026-12-11", rows: [
-    { t: "08:30", e: "09:00", what: "접수 · 인원 확인 · 단체사진", where: "대회의실" },
-    { t: "09:00", e: "09:30", talk: true, what: "손익분석 및 제품군별 성과, 목표", where: "대회의실" },
-    { t: "09:30", e: "10:30", talk: true, what: "전기자재 매출계획 및 생산계획", who: "전기자재 사업본부 · FIREZEROVINA", where: "대회의실" },
-    { t: "10:30", e: "10:50", brk: true, what: "휴식" },
-    { t: "10:50", e: "11:50", talk: true, what: "방화자재 매출계획", who: "내화채움구조 · 방화자재 사업본부", where: "대회의실" },
-    { t: "11:50", e: "12:10", brk: true, what: "휴식" },
-    { t: "12:10", e: "12:40", talk: true, what: "방화자재 개발/생산계획", who: "기술전략 사업부 (생산관리부·기술연구소)", where: "대회의실" },
-    { t: "12:40", e: "13:40", meal: true, what: "점심 · 도시락", where: "1층 로비 · 소회의실" },
-    { t: "13:40", e: "14:10", talk: true, what: "방화자재 개발/인증 계획", where: "대회의실" },
-    { t: "14:10", e: "14:30", brk: true, what: "휴식" },
-    { t: "14:30", e: "15:00", talk: true, what: "건설업 수주계획 및 매출계획", who: "신우에프에스", where: "대회의실" },
-    { t: "15:00", e: "15:20", brk: true, what: "휴식" },
-    { t: "15:20", e: "16:20", talk: true, what: "성과연동 보상체계 기준 수립 / 진급자 선정", where: "대회의실" },
-    { t: "16:20", e: "16:40", brk: true, what: "휴식" },
-    { t: "16:40", e: "17:20", talk: true, what: "사업계획 검토 및 총평", who: "대표이사", where: "대회의실" },
-    { t: "17:20", e: "17:50", what: "개별 정리" },
-    { t: "18:00", e: "22:00", meal: true, what: "저녁 · 케이터링", where: "대회의실" },
+    { t: "08:00", e: "08:30", label: "~08:30", what: "집결", where: "대회의실" },
+    { t: "08:30", e: "09:00", what: "인원 확인", where: "대회의실" },
+    { t: "09:00", e: "09:20", talk: true, what: "손익분석 및 제품군별 성과, 목표", who: "유광용 이사", where: "대회의실" },
+    { t: "09:20", e: "10:00", talk: true, what: "전기자재 매출계획 및 생산계획", who: "이동근 이사 · 이창환 법인장", where: "대회의실" },
+    { t: "10:00", e: "10:15", brk: true, what: "휴식" },
+    { t: "10:15", e: "10:55", talk: true, what: "방화자재 매출계획", who: "유기주 상무 · 박인규 이사", where: "대회의실" },
+    { t: "10:55", e: "11:10", brk: true, what: "휴식" },
+    { t: "11:10", e: "11:50", talk: true, what: "방화자재 생산/개발계획", who: "이상민 차장 · 최도환 이사", where: "대회의실" },
+    { t: "11:50", e: "12:05", brk: true, what: "휴식" },
+    { t: "12:05", e: "12:25", talk: true, what: "건설업 수주계획 및 매출계획", who: "이복길 상무", where: "대회의실" },
+    { t: "12:25", e: "12:45", talk: true, what: "기술전략사업부 신규 사업계획", who: "김수호 대표", where: "대회의실" },
+    { t: "12:45", e: "13:40", meal: true, what: "점심 · 도시락", where: "1층 로비 · 소회의실" },
+    { t: "13:40", e: "14:20", talk: true, what: "사업계획 검토 및 총평", where: "대회의실" },
+    { t: "14:20", e: "14:40", brk: true, what: "휴식" },
+    { t: "14:40", e: "15:40", talk: true, what: "성과연동 보상체계 기준 수립", where: "대회의실" },
+    { t: "15:40", e: "16:00", brk: true, what: "휴식" },
+    { t: "16:00", e: "17:00", talk: true, what: "진급자 선정", where: "대회의실" },
+    { t: "17:00", e: "17:10", brk: true, what: "휴식" },
+    { t: "17:10", e: "18:00", talk: true, what: "부서별 AI 활용 계획", where: "대회의실" },
+    { t: "18:00", e: "18:30", what: "기념촬영 및 개별 정리" },
+    { t: "18:30", e: "22:00", open: true, meal: true, what: "저녁 · 케이터링", where: "대회의실" },
   ]},
   d2: { date: "2026-12-12", rows: [
-    { t: "07:00", e: "08:00", meal: true, what: "아침 · 곰탕 / 장터국밥", where: "1층 카페" },
-    { t: "08:00", e: "08:30", what: "퇴실 · 해산", where: "짐 정리 · 카드키 반납" },
+    { t: "07:30", e: "08:00", label: "~08:00", what: "집결" },
+    { t: "08:00", e: "08:30", what: "퇴실 및 해산", where: "짐 정리 · 카드키 반납" },
   ]},
 };
 
@@ -158,7 +162,8 @@ function render() {
     for (const r of day.rows) {
       const row = el("div", "ev" + (r.talk ? " talk" : "") + (r.brk ? " brk" : "") + (r.meal ? " meal" : ""));
       const t = el("div", "t num", r.t);
-      if (r.e && !r.brk) t.append(el("small", "", "~ " + r.e));
+      if (r.label) t.textContent = r.label;
+      else if (r.e && !r.brk && !r.open) t.append(el("small", "", "~ " + r.e));
       const w = el("div", "w");
       const what = el("div", "what", r.what);
       w.append(what);
